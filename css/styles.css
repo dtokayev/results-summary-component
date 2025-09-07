@@ -170,6 +170,14 @@ h3 {
   font-size: 1em;
 }
 
+.continue-button:hover {
+  background: linear-gradient(var(--light-slate-blue), var(--light-royal-blue));
+}
+
+.continue-button:active {
+  background: linear-gradient(var(--light-slate-blue), var(--light-slate-blue));
+}
+
 @media only screen and (min-width: 800px) {
   .grid-container {
     max-width: 740px;
