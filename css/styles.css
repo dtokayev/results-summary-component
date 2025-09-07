@@ -27,6 +27,7 @@ main {
 
 .card {
   background-color: var(--white);
+  display: grid;
 }
 
 .result {
@@ -38,15 +39,15 @@ main {
 
 h1 {
   color: var(--light-lavender);
-  font-size: 1.1em;
+  font-size: clamp(1.1em, 3vw, 1.5em);
   margin: 0 0 1.5em 0;
 }
 
 .circle {
   margin: 0 auto;
   border-radius: 50%;
-  height: 8.6em;
-  width: 8.6em;
+  height: clamp(8.6em, 25vw, 13em);
+  width: clamp(8.6em, 25vw, 13em);
   margin-bottom: 1.5em;
   background: linear-gradient(var(--violet-blue), var(--persian-blue));
   display: grid;
@@ -56,17 +57,20 @@ h1 {
 
 .overall-score {
   color: var(--white);
-  font-size: 3.5em;
+  font-size: clamp(3.5em, 9vw, 4.5em);
   font-weight: 800;
+  line-height: 1.1em;
 }
 
 .max-score {
-  color: var(--light-lavender);
+  color: hsla(241, 100%, 89%, 0.5);
+  font-weight: 700;
+  font-size: clamp(1em, 2vw, 1.1em);
 }
 
 .result-word {
   color: var(--white);
-  font-size: 1.5em;
+  font-size: clamp(1.5em, 5vw, 2em);
   font-weight: 700;
   display: block;
   margin-bottom: .3em;
@@ -75,6 +79,8 @@ h1 {
 p {
   color: var(--light-lavender);
   margin: 0 0 1em 0;
+  font-size: clamp(1em, 2vw, 1.1em);
+  letter-spacing: .01em;
 }
 
 .summary {
@@ -82,7 +88,7 @@ p {
 }
 
 h2 {
-  font-size: 1.1em;
+  font-size: clamp(1.1em, 3vw, 1.5em);
   margin: 0 0 1.4em 0;
 }
 
@@ -91,6 +97,7 @@ h2 {
   flex-direction: column;
   gap: 1em;
   margin-bottom: 1.5em;
+  font-size: clamp(1em, 2vw, 1.1em);
 }
 
 .stat {
@@ -161,4 +168,41 @@ h3 {
   font-weight: 700;
   padding: 1em;
   font-size: 1em;
+}
+
+@media only screen and (min-width: 800px) {
+  .grid-container {
+    max-width: 740px;
+    min-height: 100vh;
+    margin: 0 auto;
+    display: grid;
+    place-items: center;
+  }
+
+  .card {
+    border-radius: 32px;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .result {
+    border-radius: 32px;
+    padding: 2.5em 3.3em;
+  }
+
+  .summary {
+    grid-column: 2;
+    padding: 2.5em;
+  }
+
+  h2 {
+    margin-bottom: 1.2em;
+  }
+
+  .stats-container {
+    margin-bottom: 2.5em;
+  }
+
+  .stat {
+    padding: .9em;
+  }
 }
